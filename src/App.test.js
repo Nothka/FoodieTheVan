@@ -31,15 +31,20 @@ test('opening /menu directly allows filtering and inspecting the pancake', async
   window.history.replaceState({}, '', '/menu');
   const user = userEvent;
   render(<App />);
-  expect(screen.getByRole('heading', { name: 'Sample menu' })).toBeVisible();
-  await user.click(screen.getByRole('button', { name: /filter: all/i }));
+  expect(screen.getByRole('heading', { name: 'Sample menu.' })).toBeVisible();
+  expect(screen.getByRole('button', { name: 'All dishes' })).toHaveAttribute('aria-pressed', 'true');
   await user.click(screen.getByRole('button', { name: 'Pancakes' }));
+  expect(screen.getByRole('button', { name: 'Pancakes' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByText('1 dish · Pancakes')).toBeVisible();
   expect(screen.queryByRole('button', { name: 'Cheeseburger' })).not.toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: /nutella banana biscuit pancake/i }));
   const dialog = screen.getByRole('dialog');
   expect(dialog).not.toHaveTextContent(/allergies:|random price|cheeseburger/i);
   await user.click(within(dialog).getByRole('button', { name: 'Close' }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'All dishes' }));
+  expect(screen.getByText('15 dishes')).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Cheeseburger' })).toBeVisible();
 });
 
 test('the contact page directs visitors to the restaurant instead of a fake form', () => {

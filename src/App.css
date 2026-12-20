@@ -14,3 +14,24 @@
 .cookie :visited{
   text-decoration: none;
 }
+.demo-notice {
+  padding: 0.65rem 1rem;
+  color: #242424;
+  background: #fff2ce;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.demo-notice a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.contact-demo {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  text-align: center;
+  line-height: 1.6;
+}
+.contact-demo p { margin-bottom: 1rem; }

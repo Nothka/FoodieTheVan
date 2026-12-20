@@ -6,7 +6,7 @@ function Cards() {
   return (
     <div className='cards'>
 
-<h1>🍔 Check out these new Burgers ! 🍔</h1>
+<h1>Featured dishes</h1>
       <div className='cards__container'>
         <div className='cards__wrapper'>
           <ul className='cards__items'>
@@ -14,65 +14,44 @@ function Cards() {
             <CardItem
             src='/images/cheeseburger.jpeg'
             text='Indulge in perfection, savor every bite, our signature Cheeseburger is a masterpiece that turns hunger into a delight'
-            label='NEW'
-            category='New'
-            details={{
-            kcal: 531,
-            allergies: 'Garlic',
-            description: 'Delicious cheeseburger description.',
-            
-            }}
+            label='Featured'
+
+
             />
 
             <CardItem
               src='/images/chicken-salad.jpeg'
               text='Elevate your palate with our Chicken Salad – a fresh, vibrant medley of flavors that transforms every bite into a wholesome and delicious experience'
-              label='NEW'
-              path='/destinations'
-              category='New'
-              details={{
-                kcal: 731,
-                allergies: 'Butter',
-                description: 'Delicious cheeseburgers description.',
-                }}
+              label='Featured'
+
+
+
             />
           </ul>
           <ul className='cards__items'>
             <CardItem
               src='/images/burger-3.jpeg'
               text='Savor the crunch and delight in every bite with our Crispy Burger – a symphony of crispy perfection that takes your taste buds on a tantalizing journey'
-              label='BEST SELLING'
-              path='/destinations'
-              category='New'
-              details={{
-                kcal: 721,
-                allergies: 'Butter',
-                description: 'Delicious cheeseburgers description.',
-                }}
+              label='Featured'
+
+
+
             />
             <CardItem
               src='/images/burger-4.jpeg'
               text='Embark on a gourmet adventure with our Foodie Burger – a symphony of flavors crafted to satisfy the cravings of every true food enthusiast'
-              label='BEST SELLING'
-              path='/products'
-              category='New'
-              details={{
-                kcal: 721,
-                allergies: 'Butter',
-                description: 'Delicious cheeseburgers description.',
-                }}
+              label='Featured'
+
+
+
             />
             <CardItem
               src='/images/crispy-chicken-tortilla.jpeg'
               text='Crunch into culinary bliss with our Chicken Crispy Tortilla – where savory meets crunchy in a symphony of flavors that will have your taste buds dancing with delight'
-              label='BEST SELLING'
-              path='/sign-up'
-              category='New'
-              details={{
-                kcal: 721,
-                allergies: 'Butter',
-                description: 'Delicious cheeseburgers description.',
-                }}
+              label='Featured'
+
+
+
             />
           </ul>
           

@@ -368,3 +368,14 @@
   
 
   }
+.cards__item__trigger {
+  width: 100%;
+  border: 0;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.cards__item__trigger:focus-visible {
+  outline: 2px solid #242424;
+  outline-offset: 3px;
+}

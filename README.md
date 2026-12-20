@@ -1,6 +1,6 @@
 # Foodie The Van
 
-**Foodie The Van** is a modern website for a food truck, offering an attractive design, menu and location information, as well as the possibility to get in touch with the team.
+**Foodie The Van** is an independent portfolio concept, not the restaurant’s official site. The sample menu is for demonstration; current menu and ordering link to the restaurant’s listing on Wolt.
 
 ## 🚀 Technologies Used
 
@@ -15,15 +15,15 @@ If you want to run the project locally, follow these steps:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/user/foodie-the-van.git
+   git clone https://github.com/Nothka/FoodieTheVan.git
    ```
 2. Go into the project folder:
    ```bash
-   cd foodie-the-van
+   cd FoodieTheVan
    ```
 3. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 4. Run the project:
    ```bash

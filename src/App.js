@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import './App.css';
+import { ORDER_URL } from './restaurant';
 import Navbar from './components/Navbar';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Home from './components/pages/Home';
@@ -22,6 +23,10 @@ function App() {
   return (
     <>
       <Router>
+        <p className="demo-notice">
+          <strong>Portfolio concept</strong> · Not the official restaurant site.{' '}
+          <a href={ORDER_URL}>View the current menu and order on Wolt</a>.
+        </p>
         <Navbar />
         <ScrollToTop />
         <Routes>

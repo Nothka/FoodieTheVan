@@ -1,4 +1,5 @@
 import React from 'react'
+import { ORDER_URL } from '../restaurant';
 import { Button } from './Button';
 import './Footer.css';
 import Maps from './Maps';
@@ -10,28 +11,13 @@ function Footer() {
     
     <div className='footer-container'>
     <section className='footer-subscription'>
-      <p className='footer-subscription-heading'>
-        Join the Foodie's newsletter to receive our best food deals
-      </p>
-      <p className='footer-subscription-text'>
-        You can unsubscribe at any time.
-      </p>
-      <div className='input-areas'>
-        <form>
-          <input
-            className='footer-input'
-            name='email'
-            type='email'
-            placeholder='Your Email'
-          />
-          <Button buttonStyle='btn--outline'>Subscribe</Button>
-        </form>
-      </div>
+      <p className='footer-subscription-heading'>Find Foodie The Van</p>
+      <Button to={ORDER_URL} buttonStyle='btn--outline'>View on Wolt</Button>
       <div className='maps'>
       <Maps></Maps>
       </div>
     </section>
-    <small className='website-rights'>FoodieTheVan © {currentYear} </small>
+    <small className='website-rights'>Foodie The Van · Portfolio concept · {currentYear} </small>
     <div className='social-icons'>
             <Link
               className='social-icon-link facebook'
@@ -60,7 +46,7 @@ function Footer() {
           </div>
 
           <div className='contact-us'>
-            <p>Call us at: 0753 035 555</p>
+            <p>Restaurant phone: 0753 035 555</p>
             </div>
   </div>
 );

@@ -1,6 +1,7 @@
 // HeroSection.js
 
 import React from 'react';
+import { ORDER_URL } from '../restaurant';
 import { Button } from './Button';
 import './Button.css';
 import '../App.css';
@@ -13,7 +14,7 @@ export default function HeroSection() {
       <h1>YOU SEEM HUNGRY</h1>
       <p>What are you waiting for?</p>
       <div className='hero-btns'>
-        <Button buttonStyle='btn--outline' buttonSize='btn--large' to='https://tazz.ro/arad/foodie-the-van/16673/restaurant'>
+        <Button buttonStyle='btn--outline' buttonSize='btn--large' to={ORDER_URL}>
           ORDER NOW
         </Button>
         <Button buttonStyle='btn--primary' buttonSize='btn--large' to='/menu'>

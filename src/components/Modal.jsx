@@ -1,49 +1,23 @@
-import * as React from 'react';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
-import Typography from '@mui/material/Typography';
-import { CardActionArea } from '@mui/material';
-import Rating from './Rating';
-import './Modal.css'; // Custom CSS for overlay
+import React, { useId } from 'react';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
+import { ORDER_URL } from '../restaurant';
 
-export default function Modal({ open, onClose, image, title, details }) {
-  if (!open) return null;
+export default function Modal({ open, onClose, image, title }) {
+  const titleId = useId();
 
   return (
-    <div onClick={onClose} className="overlay">
-      <div
-        onClick={(e) => {
-          e.stopPropagation();
-        }}
-        className="cardContainer"
-      >
-        <Card sx={{ maxWidth: 600 }}>
-          <CardActionArea>
-            <CardMedia
-              component="img"
-              height="200"
-              image={image}
-              alt={title}
-            />
-            <CardContent>
-              <Typography gutterBottom variant="h5" component="div" className="modalTitle">
-                {title}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Kcal: {details?.kcal || 'N/A'}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Allergies: {details?.allergies || 'None'}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {details?.description || 'No description available'}
-              </Typography>
-              <Rating name="size-small" size="small" />
-            </CardContent>
-          </CardActionArea>
-        </Card>
-      </div>
-    </div>
+    <Dialog open={open} onClose={onClose} aria-labelledby={titleId} fullWidth maxWidth="sm">
+      <DialogTitle id={titleId}>{title}</DialogTitle>
+      <DialogContent>
+        <img src={image} alt="" style={{ display: 'block', width: '100%', maxHeight: '42vh', objectFit: 'cover', borderRadius: 4 }} />
+        <p style={{ marginTop: '1rem' }}>
+          Sample dish from a portfolio concept. For ingredient and allergen information, check with the restaurant.
+        </p>
+      </DialogContent>
+      <DialogActions sx={{ flexWrap: 'wrap' }}>
+        <Button onClick={onClose}>Close</Button>
+        <Button href={ORDER_URL} variant="contained">View current menu on Wolt</Button>
+      </DialogActions>
+    </Dialog>
   );
 }

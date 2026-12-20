@@ -11,8 +11,8 @@ function CardItem({ src, text, label, variant }) {
           onClick={() => setIsModalOpen(true)}>
           <img className="street-menu__card-photo" alt="" src={src} loading="lazy" decoding="async" />
           <span className="street-menu__card-info">
-            <span className="street-menu__card-category" aria-hidden="true">{label}</span>
             <span className="street-menu__card-name">{text}</span>
+            <span className="street-menu__card-category" aria-hidden="true">{label}</span>
           </span>
           <span className="street-menu__card-arrow" aria-hidden="true">↗</span>
         </button>

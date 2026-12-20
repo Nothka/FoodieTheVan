@@ -31,7 +31,7 @@ test('opening /menu directly allows filtering and inspecting the pancake', async
   window.history.replaceState({}, '', '/menu');
   const user = userEvent;
   render(<App />);
-  expect(screen.getByRole('heading', { name: 'Sample menu.' })).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Sample menu' })).toBeVisible();
   expect(screen.getByRole('button', { name: 'All dishes' })).toHaveAttribute('aria-pressed', 'true');
   await user.click(screen.getByRole('button', { name: 'Pancakes' }));
   expect(screen.getByRole('button', { name: 'Pancakes' })).toHaveAttribute('aria-pressed', 'true');

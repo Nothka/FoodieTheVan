@@ -40,29 +40,16 @@ export default function Menu() {
   return (
     <>
       <main className="street-menu">
-        <header className="street-menu__hero">
-          <div className="street-menu__hero-copy">
-            <p className="street-menu__kicker">Foodie The Van <span aria-hidden="true">/</span> Arad</p>
-            <h1>Sample <em>menu.</em></h1>
-            <p className="street-menu__intro">Burgers, loaded fries and something sweet. A look at the food truck menu concept.</p>
-            <a className="street-menu__order" href={ORDER_URL}>
-              Current menu on Wolt <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div className="street-menu__hero-photo">
-            <img src="/images/burger-4.jpeg" alt="" fetchpriority="high" />
-            <span className="street-menu__photo-caption">Foodie Burger</span>
-          </div>
-        </header>
-
         <section className="street-menu__browse" aria-labelledby="browse-menu">
-          <div className="street-menu__section-head">
-            <h2 id="browse-menu">Browse the menu</h2>
-            <p aria-live="polite" aria-atomic="true">
-              {visibleItems.length} {visibleItems.length === 1 ? 'dish' : 'dishes'}
-              {selectedCategory !== 'All' && ` · ${categoryLabel}`}
-            </p>
-          </div>
+          <header className="street-menu__header">
+            <div>
+              <p className="street-menu__kicker">Foodie The Van</p>
+              <h1 id="browse-menu">Sample menu</h1>
+            </div>
+            <a className="street-menu__order" href={ORDER_URL}>
+              Menu on Wolt <span aria-hidden="true">↗</span>
+            </a>
+          </header>
           <div className="street-menu__filters" role="group" aria-label="Filter dishes by category">
             {categories.map(([key, label]) => (
               <button type="button" key={key} aria-pressed={selectedCategory === key}
@@ -71,6 +58,10 @@ export default function Menu() {
               </button>
             ))}
           </div>
+          <p className="street-menu__count" aria-live="polite" aria-atomic="true">
+            {visibleItems.length} {visibleItems.length === 1 ? 'dish' : 'dishes'}
+            {selectedCategory !== 'All' && ` · ${categoryLabel}`}
+          </p>
           <ul className="street-menu__grid">
             {visibleItems.map(([image, name, category]) => (
               <CardItem key={image} src={`/images/${image}.jpeg`} text={name} label={category} variant="menu" />
